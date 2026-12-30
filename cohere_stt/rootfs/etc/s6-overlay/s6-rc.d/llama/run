@@ -1,0 +1,11 @@
+#!/command/with-contenv bashio
+# vim: ft=bash
+# shellcheck shell=bash
+# Rechnet das Modell; nur innerhalb des Containers erreichbar.
+cd /opt/cohere || exit 1
+exec llama/llama-server \
+    -m model/cohere-transcribe-2.0-nano-Q8_0.gguf \
+    --mmproj model/mmproj-cohere-transcribe-2.0-nano-Q8_0.gguf \
+    --host 127.0.0.1 --port 8085 -np 1 \
+    --threads "$(bashio::config 'threads')" \
+    --no-ui --log-verbosity 1

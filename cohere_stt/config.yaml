@@ -1,0 +1,30 @@
+---
+version: 1.0.0
+slug: cohere_stt
+name: Cohere STT
+description: Lokale Spracherkennung mit Cohere Transcribe 2 Nano, nur auf der CPU
+url: https://github.com/Jabe/ha-cohere-stt
+arch:
+  - amd64
+  - aarch64
+init: false
+discovery:
+  - wyoming
+options:
+  language: de
+  threads: 4
+  vad_threshold: 0.35
+  replacements:
+    - Rohrläden=Rollläden
+    - Garagento=Garagentor
+  debug_logging: false
+schema:
+  language: list(de|en|fr|it|es|pt|el|nl|pl|zh|ja|ko|vi|ar)
+  threads: int(1,16)
+  vad_threshold: float(0.1,0.9)
+  replacements:
+    - match(^[^=]+=[^=]+$)
+  debug_logging: bool
+ports:
+  "10300/tcp": null
+homeassistant: 2023.8.0

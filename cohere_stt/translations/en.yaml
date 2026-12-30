@@ -1,0 +1,19 @@
+---
+configuration:
+  language:
+    name: Language
+    description: Used when Home Assistant sends no language or an unsupported one.
+  threads:
+    name: CPU threads
+    description: "4 uses all cores of a Raspberry Pi 5. Fewer threads leave room for other apps but take longer."
+  vad_threshold:
+    name: Speech filter threshold
+    description: "Probability from which audio counts as speech. Higher rejects more noise, but also quiet speech."
+  replacements:
+    name: Word corrections
+    description: "One wrong=right pair per entry. Matches whole words, ignoring case."
+  debug_logging:
+    name: Debug logging
+    description: Logs every recognized sentence in plain text.
+network:
+  10300/tcp: Wyoming protocol (only needed for access from outside)

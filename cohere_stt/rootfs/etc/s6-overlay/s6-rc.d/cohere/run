@@ -1,0 +1,20 @@
+#!/command/with-contenv bashio
+# vim: ft=bash
+# shellcheck shell=bash
+# Startet den Wyoming-Server mit den Einstellungen aus der App-Konfiguration.
+flags=()
+if bashio::config.true 'debug_logging'; then
+    flags+=('--debug')
+fi
+while read -r pair; do
+    [[ -n "${pair}" ]] && flags+=('--replace' "${pair}")
+done <<< "$(bashio::config 'replacements')"
+
+cd /opt/cohere || exit 1
+exec /opt/venv/bin/python -m wyoming_cohere \
+    --uri 'tcp://0.0.0.0:10300' \
+    --llama http://127.0.0.1:8085 \
+    --vad model/silero_vad.onnx \
+    --language "$(bashio::config 'language')" \
+    --vad-threshold "$(bashio::config 'vad_threshold')" \
+    "${flags[@]}"

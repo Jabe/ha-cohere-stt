@@ -1,0 +1,19 @@
+---
+configuration:
+  language:
+    name: Sprache
+    description: Gilt, wenn Home Assistant keine oder eine nicht unterstützte Sprache mitschickt.
+  threads:
+    name: CPU-Threads
+    description: "4 nutzt alle Kerne eines Raspberry Pi 5. Weniger schont andere Apps, dauert aber länger."
+  vad_threshold:
+    name: Schwelle des Sprachfilters
+    description: "Ab welcher Wahrscheinlichkeit etwas als Sprache gilt. Höher verwirft mehr Geräusche, aber auch eher leise Sprache."
+  replacements:
+    name: Wortkorrekturen
+    description: "Je Eintrag falsch=richtig, zum Beispiel Rohrläden=Rollläden. Gilt für ganze Wörter, Groß- und Kleinschreibung ist egal."
+  debug_logging:
+    name: Ausführliches Protokoll
+    description: Schreibt jeden erkannten Satz im Klartext ins Protokoll.
+network:
+  10300/tcp: Wyoming-Protokoll (nur für Zugriff von außerhalb nötig)
