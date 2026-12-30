@@ -18,9 +18,21 @@ Das Modell nimmt keine Wortlisten oder Hinweise an. Wörter, die es immer wieder
 
 Ein Sprachfilter (Silero VAD) prüft jede Aufnahme, bevor das Modell sie bekommt, denn bei Stille würde es Text erfinden. Im Protokoll steht dann `keine Sprache erkannt`. Passiert das bei leiser Sprache, die **Schwelle des Sprachfilters** etwas senken.
 
-## Speicher und Geschwindigkeit
+## Geschwindigkeit
 
-Die App belegt im Betrieb bis zu rund 1 GB RAM. Das Protokoll zeigt zu jeder Aufnahme die Rechenzeit, den Text nur mit **Ausführliches Protokoll**.
+Gemessen auf einem Raspberry Pi 5 (8 GB, offizielles Gehäuse, einige leichte Apps nebenher) mit Version 1.0.0, 4 Threads und 15 Aufnahmen aus dem Alltag:
+
+| | Rechenzeit | Tempo gegenüber Echtzeit |
+|---|---|---|
+| Typische Aufnahme (Median) | 0,77 s | 5,3-fach |
+| Kurze Befehle | 0,43 bis 0,61 s | rund 5-fach |
+| Längste Rechenzeit | 1,39 s für 6,5 s Audio | 4,7-fach |
+
+Die Rechenzeit hängt vor allem davon ab, wie viel gesprochen wird. Stille am Anfang und Ende kostet kaum etwas. Eigene Werte zeigt das Protokoll zu jeder Aufnahme, den erkannten Text nur mit **Ausführliches Protokoll**.
+
+## Speicher
+
+Die App belegt im Betrieb bis zu rund 1 GB RAM.
 
 ## Lizenz
 
