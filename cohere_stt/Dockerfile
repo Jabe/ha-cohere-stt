@@ -1,4 +1,4 @@
-
+FROM ghcr.io/home-assistant/base-debian:trixie-2026.12.0@sha256:f64ce2354b2f73aedf2ee1530034adeb35de738bec88d30693c3c4ce36c7e9a9
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
