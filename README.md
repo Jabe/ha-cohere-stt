@@ -8,7 +8,7 @@ App für lokale Spracherkennung mit Cohere Transcribe 2 Nano über Wyoming, nur 
 
 Oder von Hand: Im Store im Menü oben rechts **Repositories** öffnen und `https://github.com/Jabe/ha-cohere-stt` eintragen. Danach **Cohere STT** installieren und starten.
 
-Home Assistant baut das Image bei der Installation selbst (`amd64` und `aarch64`) und lädt dabei rund 0,5 GB. Danach läuft alles lokal.
+Home Assistant lädt das fertige Image (`amd64` und `aarch64`) von ghcr.io. Danach läuft alles lokal.
 
 ## Aufbau
 
@@ -23,6 +23,14 @@ cd cohere_stt
 pip install -r requirements.txt pytest
 PYTHONPATH=. python -m pytest tests
 ```
+
+## Neue Version
+
+GitHub Actions baut das Image, sobald ein Tag ankommt. `main` folgt erst danach, sonst bietet Home Assistant ein Update an, dessen Image es noch nicht gibt.
+
+1. Version in `cohere_stt/config.yaml`, `cohere_stt/wyoming_cohere/__init__.py` und `cohere_stt/CHANGELOG.md` anheben und committen.
+2. `git tag v1.2.3 && git push origin v1.2.3`
+3. Wenn der Workflow **Image** durchgelaufen ist: `git push origin main`
 
 ## Herkunft
 
