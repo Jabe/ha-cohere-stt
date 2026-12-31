@@ -1,9 +1,10 @@
 ---
-version: 1.0.0
+version: 1.1.0
 slug: cohere_stt
 name: Cohere STT
 description: Lokale Spracherkennung mit Cohere Transcribe 2 Nano, nur auf der CPU
 url: https://github.com/Jabe/ha-cohere-stt
+image: ghcr.io/jabe/ha-cohere-stt
 arch:
   - amd64
   - aarch64
